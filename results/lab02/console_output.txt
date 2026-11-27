@@ -1,0 +1,64 @@
+  query_id start goal
+0       Q1   KUL  KEF
+1       Q2   SIN  EZE
+2       Q3   NRT  CPT
+
+=== Question 1: UCS baseline ===
+Q1 UCS    11,461.3 km  1851 expanded   KUL -> HKT -> LED -> HEL -> KEF
+Q2 UCS    17,817.4 km  3002 expanded   SIN -> JNB -> GRU -> EZE
+Q3 UCS    14,813.3 km  3042 expanded   NRT -> HKG -> MRU -> CPT
+
+=== Question 2: GBFS and A* with a Haversine heuristic ===
+Q1 GBFS   12,500.5 km     2 expanded   KUL -> LHR -> KEF
+Q1 A*     11,461.3 km    69 expanded   KUL -> HKT -> LED -> HEL -> KEF
+Q2 GBFS   17,817.4 km     3 expanded   SIN -> JNB -> GRU -> EZE
+Q2 A*     17,817.4 km   151 expanded   SIN -> JNB -> GRU -> EZE
+Q3 GBFS   15,811.3 km     3 expanded   NRT -> DOH -> JNB -> CPT
+Q3 A*     14,813.3 km    63 expanded   NRT -> HKG -> MRU -> CPT
+
+=== Question 3: Checking the heuristic never overestimates ===
+Admissibility violations: 0 of 30
+  query_id airport goal  haversine_km  shortest_route_km  slack_km  admissible
+0       Q1     GLA  KEF        1347.5             1347.5       0.0        True
+1       Q1     IBZ  KEF        3206.4             3244.5      38.1        True
+2       Q1     GZP  KEF        4744.9             4745.7       0.8        True
+3       Q1     TUU  KEF        5710.9             5847.1     136.2        True
+4       Q1     OAK  KEF        6731.3             6893.0     161.8        True
+5       Q1     ANC  KEF        5424.4             8137.0    2712.5        True
+6       Q1     JSR  KEF        8696.8             9238.7     541.9        True
+7       Q1     AKY  KEF        9163.0            10503.7    1340.7        True
+8       Q1     ZCO  KEF       12238.3            12935.8     697.4        True
+9       Q1     OTD  KEF        7561.2            30818.5   23257.4        True
+
+=== Question 4: UCS vs GBFS vs A*, side by side ===
+  query_id algorithm  hops  ...  max_frontier  runtime_ms  gap_pct
+0       Q1       UCS     4  ...           616        9.37     0.00
+1       Q1      GBFS     2  ...           246        4.54     9.07
+2       Q1        A*     4  ...           409        5.01     0.00
+3       Q2       UCS     3  ...           620       11.58     0.00
+4       Q2      GBFS     3  ...           262        4.70     0.00
+5       Q2        A*     3  ...           330       39.50     0.00
+6       Q3       UCS     3  ...          1018       11.73     0.00
+7       Q3      GBFS     3  ...           234        4.69     6.74
+8       Q3        A*     3  ...           496        5.35     0.00
+
+[9 rows x 8 columns]
+A* matches UCS on every query: True
+Mean A* expansion reduction vs UCS: 96.4%
+
+=== Question 5: Weighted A* (1.5h) breaks the guarantee ===
+   query_id           algorithm   cost_km  gap_pct  expanded
+0        Q1                 UCS  11461.35     0.00      1851
+2        Q1                  A*  11461.35     0.00        69
+3        Q2                 UCS  17817.36     0.00      3002
+5        Q2                  A*  17817.36     0.00       151
+6        Q3                 UCS  14813.32     0.00      3042
+8        Q3                  A*  14813.32     0.00        63
+9        Q1  Weighted A* (1.5h)  12274.32     7.09         2
+10       Q2  Weighted A* (1.5h)  17817.36     0.00         3
+11       Q3  Weighted A* (1.5h)  14929.35     0.78         4
+
+=== Question 6: Save the expanded-states chart ===
+Saved: ['expanded_nodes.png', 'heuristic_check.csv', 'metrics.csv']
+
+Lab 2 complete.

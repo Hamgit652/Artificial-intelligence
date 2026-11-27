@@ -1,0 +1,161 @@
+
+==============================================================================
+Lab 6 — Robotics: Sensor-to-Action Control
+==============================================================================
+Dataset: /home/claude/run2/AI/all_datasets/lab05-sensor_readings_24.csv
+Results directory: /home/claude/run2/AI/results/lab05
+
+==============================================================================
+Question 1 — Inspect the data and fix the split
+==============================================================================
+Dataset shape: (5456, 25)
+
+Action class balance:
+                   count  share
+action                         
+Move-Forward        2205  0.404
+Sharp-Right-Turn    2097  0.384
+Slight-Right-Turn    826  0.151
+Slight-Left-Turn     328  0.060
+
+Sensor summary statistics (first six sensors):
+      mean   std   min   max
+US00  1.47  0.80  0.40  5.00
+US01  2.33  1.41  0.44  5.03
+US02  2.49  1.25  0.47  5.03
+US03  2.80  1.31  0.83  5.02
+US04  2.96  1.34  1.12  5.00
+US05  2.89  1.28  1.11  5.00
+
+Split sizes: train=3819, test=1637
+Saved: /home/claude/run2/AI/results/lab05/split.csv
+
+==============================================================================
+Question 2 — Select four sensors using training data only
+==============================================================================
+Top eight sensors by mutual information:
+sensor  mutual_information
+  US14               0.596
+  US17               0.508
+  US18               0.452
+  US13               0.417
+  US19               0.414
+  US22               0.386
+  US05               0.376
+  US12               0.375
+
+Selected sensors: ['US14', 'US17', 'US18', 'US13']
+Saved: /home/claude/run2/AI/results/lab05/feature_scores.csv
+
+==============================================================================
+Question 3 — Fit an interpretable rule controller
+==============================================================================
+Validation macro F1 by tree depth:
+ max_depth  validation_macro_f1
+         2                0.463
+         3                0.826
+         4                0.872
+         5                0.887
+         6                0.883
+
+Selected tree depth: 5
+Number of leaves: 14
+
+Exported decision rules:
+
+|--- US14 <= 0.90
+|   |--- class: Sharp-Right-Turn
+|--- US14 >  0.90
+|   |--- US18 <= 1.00
+|   |   |--- US18 <= 0.50
+|   |   |   |--- US13 <= 1.20
+|   |   |   |   |--- class: Sharp-Right-Turn
+|   |   |   |--- US13 >  1.20
+|   |   |   |   |--- US18 <= 0.50
+|   |   |   |   |   |--- class: Slight-Right-Turn
+|   |   |   |   |--- US18 >  0.50
+|   |   |   |   |   |--- class: Slight-Right-Turn
+|   |   |--- US18 >  0.50
+|   |   |   |--- US13 <= 0.90
+|   |   |   |   |--- class: Sharp-Right-Turn
+|   |   |   |--- US13 >  0.90
+|   |   |   |   |--- US17 <= 0.49
+|   |   |   |   |   |--- class: Slight-Right-Turn
+|   |   |   |   |--- US17 >  0.49
+|   |   |   |   |   |--- class: Move-Forward
+|   |--- US18 >  1.00
+|   |   |--- US17 <= 0.90
+|   |   |   |--- US17 <= 0.79
+|   |   |   |   |--- US13 <= 1.41
+|   |   |   |   |   |--- class: Move-Forward
+|   |   |   |   |--- US13 >  1.41
+|   |   |   |   |   |--- class: Move-Forward
+|   |   |   |--- US17 >  0.79
+|   |   |   |   |--- class: Slight-Right-Turn
+|   |   |--- US17 >  0.90
+|   |   |   |--- US18 <= 2.95
+|   |   |   |   |--- US13 <= 2.47
+|   |   |   |   |   |--- class: Slight-Left-Turn
+|   |   |   |   |--- US13 >  2.47
+|   |   |   |   |   |--- class: Slight-Left-Turn
+|   |   |   |--- US18 >  2.95
+|   |   |   |   |--- US13 <= 2.45
+|   |   |   |   |   |--- class: Slight-Left-Turn
+|   |   |   |   |--- US13 >  2.45
+|   |   |   |   |   |--- class: Move-Forward
+
+Saved: /home/claude/run2/AI/results/lab05/rule_controller.txt
+
+==============================================================================
+Question 4 — Fit a reference model
+==============================================================================
+Random forest trained on 24 sensors with 200 trees.
+
+==============================================================================
+Question 5 — Evaluate on the held-out data
+==============================================================================
+Test metrics:
+                  model  accuracy  macro_precision  macro_recall  macro_f1
+Interpretable rule tree     0.923            0.879         0.921     0.895
+Random-forest reference     0.995            0.993         0.992     0.992
+Saved: /home/claude/run2/AI/results/lab05/metrics.csv
+Saved: /home/claude/run2/AI/results/lab05/confusion_matrices.png
+
+Per-class scores for the rule tree:
+                   precision  recall     f1
+action                                     
+Move-Forward           0.907   0.943  0.924
+Sharp-Right-Turn       1.000   0.913  0.954
+Slight-Left-Turn       0.702   0.939  0.803
+Slight-Right-Turn      0.906   0.891  0.898
+
+Hardest action for the rule controller (lowest recall): Slight-Right-Turn
+Saved: /home/claude/run2/AI/results/lab05/rule_per_class.csv
+
+==============================================================================
+Question 6 — Test robustness to sensor noise
+==============================================================================
+Noise robustness results:
+ noise_fraction_of_train_sd  noise_percent  macro_f1
+                       0.00            0.0     0.895
+                       0.02            2.0     0.858
+                       0.05            5.0     0.787
+                       0.10           10.0     0.706
+Saved: /home/claude/run2/AI/results/lab05/noise_robustness.csv
+Saved: /home/claude/run2/AI/results/lab05/noise_robustness.png
+
+==============================================================================
+Completed
+==============================================================================
+All six lab questions have been run.
+Results saved in: /home/claude/run2/AI/results/lab05
+Files created:
+ - confusion_matrices.png
+ - feature_scores.csv
+ - metrics.csv
+ - noise_robustness.csv
+ - noise_robustness.png
+ - rule_controller.txt
+ - rule_per_class.csv
+ - split.csv
+ - tree_depth_validation.csv

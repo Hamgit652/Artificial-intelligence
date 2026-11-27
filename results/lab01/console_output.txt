@@ -1,0 +1,66 @@
+
+======================================================================
+Question 1 - Load and validate the graph
+======================================================================
+                     count
+airport_rows         10668
+valid_airports        6464
+route_rows           67663
+unique_valid_routes  37337
+removed_route_rows   30326
+
+  query_id start goal
+0       Q1   KUL  KEF
+1       Q2   SIN  EZE
+2       Q3   NRT  CPT
+
+======================================================================
+Question 2 - Define the edge cost
+======================================================================
+  destination  distance_km
+0         ADL       5681.8
+1         AKL       8703.4
+2         ALA       5130.5
+3         AMD       3861.2
+4         AMS      10236.7
+
+KUL has 112 outgoing routes
+Great-circle distance KUL -> KEF: 11,316 km (no direct route exists)
+
+======================================================================
+Question 3 - Run BFS, DFS and UCS
+======================================================================
+  query_id algorithm  hops  path_cost_km  expanded  max_frontier  runtime_ms
+0       Q1       BFS     2      12274.32       284          1679        7.19
+1       Q1       DFS    23      41767.82      2112           859        7.19
+2       Q1       UCS     4      11461.35      1851           616       10.04
+3       Q2       BFS     2      21976.11       233          1629        5.63
+4       Q2       DFS    39      65213.84       904           858        5.49
+5       Q2       UCS     3      17817.36      3002           620       12.25
+6       Q3       BFS     2      19005.89       173          1727       44.46
+7       Q3       DFS    64      91541.43      1414           785        6.47
+8       Q3       UCS     3      14813.32      3042          1018       12.38
+
+======================================================================
+Question 4 - Verify every path
+======================================================================
+Verified 9 paths: every leg exists and every cost matches its edge sum
+
+======================================================================
+Question 5 - Compare the objectives
+======================================================================
+          hops            path_cost_km                  
+algorithm  BFS   DFS  UCS          BFS      DFS      UCS
+query_id                                                
+Q1         2.0  23.0  4.0      12274.0  41768.0  11461.0
+Q2         2.0  39.0  3.0      21976.0  65214.0  17817.0
+Q3         2.0  64.0  3.0      19006.0  91541.0  14813.0
+
+Q1 DFS: 23 hops with the original order, 8 with the reversed order
+Q2 DFS: 39 hops with the original order, 41 with the reversed order
+Q3 DFS: 64 hops with the original order, 39 with the reversed order
+
+======================================================================
+Question 6 - Save the evidence
+======================================================================
+Saved: ['metrics.csv', 'route_comparison.png']

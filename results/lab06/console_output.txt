@@ -1,0 +1,33 @@
+OCR mode: live | Tesseract 5.3.4 at /usr/local/bin/tesseract
+Labelled images: 89 | unique labels: 61
+       truth    prediction prediction_norm ocr_status
+cefiget 40mg                                       ok
+  tab azimax            Ae              ae         ok
+tab toniflex b3 Towid hook     b3towidhook         ok
+        nims         Niglu           niglu         ok
+    dicloran      divlerer        divlerer         ok
+      breeky       Beecky—          beecky         ok
+      pronaz            oa              oa         ok
+       movax        Mo vod           movod         ok
+OCR engine errors: 1
+pipeline  exact_match_accuracy  mean_normalised_edit_distance  character_error_rate  blank_predictions
+baseline                   0.0                         0.7933                0.8143                 23
+Prepared images: 89 | example size: (1800, 638) mode: L
+ exact_match_accuracy  mean_normalised_edit_distance  character_error_rate  blank_predictions
+               0.0000                         0.7933                0.8143                 23
+               0.0112                         0.7664                0.7857                  7
+ change
+  0.011
+ -0.027
+ -0.029
+-16.000
+           truth prediction        failure_type
+          azitma               no text detected
+        tonoflox         ae character confusion
+          breeky               no text detected
+  tab nims 100mg               no text detected
+cap caricef 40mg               no text detected
+     tab novidat | i» welll character confusion
+     tab atcomid    % Newel character confusion
+    tab uriguard      = Wye character confusion
+Saved: ['error_analysis.csv', 'metrics.csv', 'ocr_failures.png', 'predictions.csv', 'sample_grid.png']

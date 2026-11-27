@@ -1,0 +1,17 @@
+=== Part A ===
+Tweet A: Service Complaint | prioritised: True
+Tweet B: Information Request | prioritised: False
+
+=== Part B ===
+('Airline', 'operates', 'Flight')
+('Passenger', 'books', 'Flight')
+('Flight', 'has', 'Destination')
+('Flight', 'has', 'Departure Time')
+('Flight', 'can be', 'Delayed')
+('Flight', 'can be', 'Cancelled')
+('Delay', 'may cause', 'Passenger Complaint')
+('Passenger', 'makes', 'Passenger Complaint')
+Facts about Flight: ['has Destination', 'has Departure Time', 'can be Delayed', 'can be Cancelled']
+
+=== Part C ===
+user my flight is not good! it was delayed again. url

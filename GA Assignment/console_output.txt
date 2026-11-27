@@ -1,0 +1,12 @@
+Seed=2026, population=40, generations=60
+Generation   0 | best distance = 33 km
+Generation  10 | best distance = 29 km
+Generation  20 | best distance = 29 km
+Generation  30 | best distance = 29 km
+Generation  40 | best distance = 29 km
+Generation  50 | best distance = 29 km
+Generation  60 | best distance = 29 km
+
+Best route found : A -> B -> E -> D -> C -> F -> G -> A
+Total distance   : 29 km
+Brute-force optimum: 29 km

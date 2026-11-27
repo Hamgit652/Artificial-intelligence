@@ -1,0 +1,45 @@
+
+=== Question 1: Same interface for all five algorithms ===
+SearchResult fields: ['found', 'path', 'hops', 'path_cost_km', 'expanded', 'max_frontier', 'runtime_ms']
+     found         path hops path_cost_km expanded max_frontier
+BFS   True  S -> A -> G    2          7.0        3            2
+DFS   True  S -> A -> G    2          7.0        2            2
+UCS   True  S -> B -> G    2          6.0        3            2
+GBFS  True  S -> B -> G    2          6.0        2            2
+A*    True  S -> B -> G    2          6.0        3            2
+
+=== Question 2: What each module in utils/ is for ===
+__init__.py      Helper code for the AI course notebooks.
+__main__.py      Command-line route search (Lab 3).
+core.py          Graph-search algorithms shared by Labs 1-3: BFS, DFS, UCS, GBFS and A*.
+openflights.py   Load the OpenFlights airport and route files into a weighted graph.
+plotting.py      Plot airport routes on longitude/latitude axes (Labs 1-3).
+test_search.py   Unit tests for utils.core on tiny hand-made graphs (no dataset needed).
+
+Exported names: SearchResult, astar, best_first, bfs, dfs, gbfs, ucs, haversine_km, load_openflights, route_is_valid, plot_route_paths
+
+=== Question 3: Run the automated tests (pytest) ===
+........                                                                 [100%]
+8 passed in 0.47s
+
+
+=== Question 4: Run the command-line tool ===
+ASTAR: found=True, hops=4, cost_km=11461.3, expanded=69, runtime_ms=5.57
+KUL -> HKT -> LED -> HEL -> KEF
+
+
+=== Question 5: Benchmark BFS, UCS, GBFS and A* on ten queries ===
+           success_rate  mean_cost_km  mean_hops  mean_expanded  median_runtime_ms
+algorithm                                                                         
+A*                  1.0      14321.11        2.2           62.7               5.32
+BFS                 1.0      16469.27        1.8          323.9               5.44
+GBFS                1.0      15087.33        2.1            2.1               4.78
+UCS                 1.0      14321.11        2.2         2700.4              10.93
+A* cost equals UCS on all 10 queries: True
+GBFS is costlier than UCS on 7 of 10 queries
+
+=== Question 6: Save the evidence ===
+Saved: ['benchmark.csv', 'benchmark_expansions.png', 'benchmark_summary.csv']
+Terminal command (from all_experiments): python -m pytest utils -q
+
+Lab 3 complete.
